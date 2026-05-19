@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerij | Kcantrellusart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: rgb(222, 220, 212);
+        --accent-dark: #2c3e50;
+        --text-gray: #4a4a4a;
+        --price-color: #8a6d4d;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        color: var(--text-gray);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: 'KC';
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 40vw;
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.03);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      nav {
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 10px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-logo {
+        height: 80px;
+        filter: contrast(105%);
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--accent-dark);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        position: relative;
+        transition: 0.4s;
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -8px;
+        left: 0;
+        background-color: var(--accent-dark);
+        transition: width 0.4s;
+      }
+
+      nav a:hover::after { width: 100%; }
+
+      .content-wrapper {
+        flex: 1;
+        max-width: 1100px;
+        margin: 40px auto 80px;
+        padding: 0 20px;
+        z-index: 2;
+        text-align: center;
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      .titel-sectie {
+        margin-bottom: 60px;
+        padding-top: 20px;
+      }
+
+      .portfolio-titel {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        color: var(--accent-dark);
+        margin: 0 0 10px 0;
+        letter-spacing: 2px;
+      }
+
+      .sectie-info {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        opacity: 0.6;
+      }
+
+      /* CATEGORIE TITELS */
+      .categorie-titel {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--accent-dark);
+        text-align: left;
+        margin: 80px 0 20px 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(44, 62, 80, 0.1);
+        letter-spacing: 1px;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        position: relative;
+        padding: 20px;
+        margin-bottom: 40px;
+      }
+
+      .art-card {
+        background: white;
+        padding: 25px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+        transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        text-align: left;
+        position: relative;
+      }
+
+      .art-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+      }
+
+      .image-container {
+        overflow: hidden;
+        background-color: #fcfcfc;
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .image-container::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0);
+        transition: background 0.4s ease;
+      }
+
+      .art-card:hover .image-container::after {
+        background: rgba(0,0,0,0.02);
+      }
+
+      .art-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+      }
+
+      .art-card:hover img {
+        transform: scale(1.04);
+      }
+
+      .status-badge {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 7px 15px;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent-dark);
+        font-weight: 600;
+        z-index: 10;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      }
+
+      .art-info {
+        padding: 0 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .art-card h3 {
+        font-family: 'Playfair Display', serif;
+        margin: 0 0 5px 0;
+        font-size: 1.4rem;
+        color: var(--accent-dark);
+        font-weight: 400;
+      }
+
+      .art-card .material {
+        font-size: 0.7rem;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .art-price {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-style: italic;
+        color: var(--price-color);
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+      }
+
+      footer {
+        background-color: white;
+        padding: 80px 20px;
+        text-align: center;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .footer-logo {
+        height: 80px;
+        margin-bottom: 25px;
+        opacity: 0.8;
+      }
+
+      .contact-links a {
+        color: var(--text-gray);
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 850px) {
+        .portfolio-grid { grid-template-columns: 1fr; gap: 40px; }
+        .nav-logo { height: 60px; order: -1; width: 100%; object-fit: contain; margin-bottom: 15px; }
+        nav { gap: 15px; flex-wrap: wrap; }
+        .categorie-titel { font-size: 1.6rem; margin: 50px 0 10px 20px; }
+      }
+    </style>
+</head>
+<body>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="overmij.html">Over mij</a>
+      <img src="Cantrell.png" alt="Logo" class="nav-logo">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="titel-sectie">
+            <h1 class="portfolio-titel">Galerij</h1>
+            <p class="sectie-info">Geselecteerde Werken & Handmade Objects</p>
+        </div>
+        
+        <div id="galerij-content"></div>
+    </div>
+
+    <footer>
+        <img src="Cantrell.png" alt="Karen Cantrell" class="footer-logo">
+        <div class="contact-links">
+            <a href="mailto:karencantrell.art@gmail.com">karencantrell.art@gmail.com</a>
+            <span style="margin: 0 15px; opacity: 0.2;">|</span>
+            <a href="tel:+31612345678">+31 6 12345678</a>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 30px; opacity: 0.4; letter-spacing: 2px;">HANDMADE OBJECTS & ART</p>
+    </footer>
+
+    <script>
+      // De 5 gedefinieerde categorieën
+      const categorien = [
+        "Urnen en Potten",
+        "Keramiek",
+        "Schilderwerken",
+        "Hout & Steen",
+        "Brons, Steen & Was"
+      ];
+
+      fetch('/content/portfolio.json')
+        .then(response => response.json())
+        .then(data => {
+          const container = document.getElementById('galerij-content');
+          
+          categorien.forEach(cat => {
+            // Filter de items die bij deze specifieke categorie horen
+            const gefilterdeItems = data.items.filter(item => item.category === cat);
+            
+            // Toon de categorie alleen als er ook echt kunstwerken in staan
+            if (gefilterdeItems.length > 0) {
+              // Maak tussentitel aan
+              const titel = document.createElement('h2');
+              titel.className = 'categorie-titel';
+              titel.innerText = cat;
+              container.appendChild(titel);
+              
+              // Maak grid aan
+              const grid = document.createElement('div');
+              grid.className = 'portfolio-grid';
+              
+              gefilterdeItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'art-card';
+                card.innerHTML = `
+                  <div class="status-badge">${item.status}</div>
+                  <div class="image-container">
+                      <img src="${item.image}" alt="${item.title}">
+                  </div>
+                  <div class="art-info">
+                      <div>
+                          <h3>${item.title}</h3>
+                          <p class="material">${item.material}</p>
+                      </div>
+                      <div class="art-price">${item.price}</div>
+                  </div>
+                `;
+                grid.appendChild(card);
+              });
+              
+              container.appendChild(grid);
+            }
+          });
+        })
+        .catch(err => console.error("Fout bij laden galerij:", err));
+    </script>
+</body>
+</html>

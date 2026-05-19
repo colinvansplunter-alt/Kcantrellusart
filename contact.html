@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Kcantrellusart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: rgb(222, 220, 212);
+        --accent-dark: #2c3e50;
+        --text-gray: #4a4a4a;
+        --input-bg: #fdfdfd;
+        --gold-soft: #b5a48b;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        color: var(--text-gray);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* WATERMERK ACHTERGROND */
+      body::before {
+        content: 'KC';
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 40vw;
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.03);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* NAVIGATIEBALK */
+      nav {
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 10px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-logo {
+        height: 80px;
+        filter: contrast(105%);
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--accent-dark);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        transition: 0.4s;
+      }
+
+      nav a:hover { color: var(--gold-soft); }
+
+      /* CONTENT CONTAINER */
+      .content-wrapper {
+        flex: 1;
+        max-width: 700px;
+        margin: 80px auto;
+        padding: 0 20px;
+        z-index: 2;
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      .contact-container {
+        background-color: white;
+        padding: 80px 60px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.08);
+        border-radius: 2px;
+        text-align: center;
+        position: relative;
+        border: 1px solid rgba(0,0,0,0.05);
+      }
+
+      .contact-container::after {
+        content: '';
+        position: absolute;
+        top: 15px; left: 15px; right: 15px; bottom: 15px;
+        border: 1px solid rgba(181, 164, 139, 0.15);
+        pointer-events: none;
+      }
+
+      .titel {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.8rem;
+        color: var(--accent-dark);
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+      }
+
+      .intro-tekst {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 50px;
+        opacity: 0.6;
+      }
+
+      /* FORMULIER STYLING */
+      form { text-align: left; position: relative; z-index: 5; }
+
+      .form-group { margin-bottom: 30px; }
+
+      label {
+        display: block;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        margin-bottom: 10px;
+        color: var(--gold-soft);
+        font-weight: 600;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-bottom: 1px solid #e0e0e0;
+        background-color: var(--input-bg);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        transition: all 0.4s ease;
+      }
+
+      input:focus, textarea:focus {
+        outline: none;
+        border-bottom: 1px solid var(--accent-dark);
+        background-color: #fff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      }
+
+      textarea { min-height: 120px; }
+
+      button[type="submit"] {
+        background-color: var(--accent-dark);
+        color: white;
+        border: 1px solid var(--accent-dark);
+        padding: 20px;
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        margin-top: 20px;
+      }
+
+      button[type="submit"]:hover {
+        background-color: white;
+        color: var(--accent-dark);
+        letter-spacing: 6px;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-top: 1px solid #f0f0f0;
+        z-index: 2;
+      }
+
+      .footer-logo {
+        height: 80px;
+        margin-bottom: 25px;
+        opacity: 0.8;
+      }
+
+      .contact-links a {
+        color: var(--text-gray);
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+
+      .contact-links a:hover {
+        color: var(--gold-soft);
+      }
+
+      @media (max-width: 768px) {
+        .contact-container { padding: 40px 25px; }
+        .titel { font-size: 2.2rem; }
+      }
+    </style>
+</head>
+<body>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="overmij.html">Over mij</a>
+      <img src="Cantrell.png" alt="Logo" class="nav-logo">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="contact-container">
+            <h1 class="titel">Atelier Contact</h1>
+            <p class="intro-tekst">
+                Voor unieke opdrachten, vragen of een bezoek op afspraak.
+            </p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="naam">Volledige Naam</label>
+                    <input type="text" id="naam" name="naam" placeholder="Uw naam..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mailadres</label>
+                    <input type="email" id="email" name="email" placeholder="Uw e-mail..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bericht">Uw Verzoek</label>
+                    <textarea id="bericht" name="bericht" placeholder="Wat kan ik voor u betekenen?" required></textarea>
+                </div>
+
+                <button type="submit">Verzend Aanvraag</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <img src="Cantrell.png" alt="Karen Cantrell" class="footer-logo">
+        <div class="contact-links">
+            <a href="mailto:karencantrell.art@gmail.com">karencantrell.art@gmail.com</a>
+            <span style="margin: 0 10px; opacity: 0.2;">|</span>
+            <a href="tel:+31612345678">+31 6 12345678</a>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 30px; opacity: 0.4; letter-spacing: 2px;">HANDMADE OBJECTS & ART</p>
+    </footer>
+
+</body>
+</html>

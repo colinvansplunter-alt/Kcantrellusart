@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kcantrellusart | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: rgb(222, 220, 212);
+        --accent-dark: #2c3e50;
+        --text-gray: #4a4a4a;
+        --line-color: rgba(44, 62, 80, 0.2);
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes scrollLine {
+        0% { transform: translateY(0); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(20px); opacity: 0; }
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        color: var(--text-gray);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* WATERMERK ACHTERGROND */
+      body::before {
+        content: 'KC';
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 40vw;
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.03);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* NAVIGATIEBALK - AANGEPAST VOOR GROTER LOGO */
+      nav {
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 10px 0; /* Minder padding omdat het logo de hoogte bepaalt */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px; /* Iets meer ruimte tussen knoppen en logo */
+        box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-logo {
+        height: 80px; /* Significant groter voor leesbaarheid */
+        width: auto;
+        margin: 0 10px;
+        transition: transform 0.3s ease;
+        filter: contrast(105%);
+      }
+
+      .nav-logo:hover {
+        transform: scale(1.05);
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--accent-dark);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        position: relative;
+        transition: 0.4s;
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -8px;
+        left: 0;
+        background-color: var(--accent-dark);
+        transition: width 0.4s;
+      }
+
+      nav a:hover::after { width: 100%; }
+
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        z-index: 2;
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      .titel-sectie {
+        text-align: center;
+        margin-bottom: 40px;
+        width: 100%;
+      }
+
+      .main-logo {
+        max-width: 600px;
+        width: 90%;
+        height: auto;
+        margin-bottom: 5px;
+        filter: contrast(110%) brightness(95%);
+        opacity: 0.95;
+      }
+
+      .subtitle {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: clamp(1rem, 3vw, 1.4rem);
+        margin-top: 10px;
+        opacity: 0.7;
+        letter-spacing: 1px;
+      }
+
+      .art-container {
+        position: relative;
+        padding: 30px;
+        margin-top: 20px;
+      }
+
+      .art-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 60px;
+        height: 60px;
+        border-top: 1px solid var(--accent-dark);
+        border-left: 1px solid var(--accent-dark);
+        opacity: 0.4;
+      }
+
+      .art-frame {
+        background: white;
+        padding: 15px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.12);
+        transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      .art-frame:hover {
+        transform: scale(1.02);
+      }
+
+      .art-frame img {
+        display: block;
+        max-width: 100%;
+        width: 480px;
+        height: auto;
+      }
+
+      .cta-button {
+        margin-top: 50px;
+        padding: 18px 45px;
+        background-color: var(--accent-dark);
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: 0.4s;
+        border: 1px solid var(--accent-dark);
+      }
+
+      .cta-button:hover {
+        background-color: transparent;
+        color: var(--accent-dark);
+      }
+
+      .scroll-guide {
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .scroll-line {
+        width: 1px;
+        height: 50px;
+        background-color: rgba(44, 62, 80, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .scroll-line::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--accent-dark);
+        animation: scrollLine 2.5s infinite;
+      }
+
+      .decoratie-vorm {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 0 25vh 25vh;
+        border-color: transparent transparent rgba(44, 62, 80, 0.05) transparent;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      footer {
+        background-color: white;
+        padding: 60px 20px;
+        text-align: center;
+        z-index: 2;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .footer-logo {
+        height: 80px;
+        width: auto;
+        margin-bottom: 25px;
+        opacity: 0.8;
+      }
+
+      .contact-links a { color: var(--text-gray); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; }
+
+      @media (max-width: 768px) {
+        nav { gap: 15px; flex-wrap: wrap; padding: 20px 10px; }
+        .nav-logo { height: 60px; order: -1; width: 100%; object-fit: contain; margin-bottom: 15px; }
+        .main-logo { max-width: 320px; }
+        .content-wrapper { padding-top: 40px; }
+      }
+    </style>
+</head>
+<body>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="overmij.html">Over mij</a>
+      <img src="Cantrell.png" alt="Cantrell Artistique" class="nav-logo">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="titel-sectie">
+            <img src="Cantrell.png" alt="Cantrell Artistique Handmade Objects & Art" class="main-logo">
+            <p class="subtitle">"There's more to this fool than meets the eye!"</p>
+        </div>
+        
+        <div class="art-container">
+          <div class="art-frame">
+            <img 
+              src="https://primary.jwwb.nl/public/h/n/l/temp-wgfjkrybhkapkgcdeysf/bccojw/IMG_3898-1.jpg?enable-io=true&crop=0.7961%3A1&width=1920"
+              alt="Handmade Art by Karen Cantrell"
+            >
+          </div>
+        </div>
+
+        <a href="portfolio.html" class="cta-button">Verken de Galerie</a>
+
+        <div class="scroll-guide">
+            <div class="scroll-line"></div>
+        </div>
+    </div>
+
+    <div class="decoratie-vorm"></div>
+
+    <footer>
+        <img src="Cantrell.png" alt="Karen Cantrell" class="footer-logo">
+        <div class="contact-links">
+            <a href="mailto:karencantrell.art@gmail.com">karencantrell.art@gmail.com</a>
+            <span style="margin: 0 15px; opacity: 0.2;">|</span>
+            <a href="tel:+31612345678">+31 6 12345678</a>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 30px; opacity: 0.4; letter-spacing: 2px;">HANDMADE OBJECTS & ART</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
